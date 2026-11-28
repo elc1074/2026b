@@ -17,6 +17,40 @@
       </article>
     {{ end }}
     </div>
+    <script>
+    (() => {
+      const grid = document.getElementById('project-grid');
+      if (!grid || grid.children.length < 2) return;
+
+      const cards = new Map(
+        Array.from(grid.children, card => [card.querySelector('a').href, card])
+      );
+      const key = 'coil-2026b-project-order';
+      let order;
+
+      try {
+        order = JSON.parse(sessionStorage.getItem(key));
+      } catch {
+        // The gallery can still shuffle if storage is unavailable.
+      }
+
+      if (!Array.isArray(order) || order.length !== cards.size ||
+          new Set(order).size !== cards.size || !order.every(id => cards.has(id))) {
+        order = [...cards.keys()];
+        for (let i = order.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [order[i], order[j]] = [order[j], order[i]];
+        }
+        try {
+          sessionStorage.setItem(key, JSON.stringify(order));
+        } catch {
+          // Use the shuffled order for this page load.
+        }
+      }
+
+      grid.append(...order.map(id => cards.get(id)));
+    })();
+    </script>    
     {{ partial "references.html" . }}
   </section>
 </main>
