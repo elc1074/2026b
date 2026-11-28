@@ -13,7 +13,7 @@ descricao_es: >-
   AnatoQuiz propone crear preguntas de selección múltiple asociadas a zonas marcadas en imágenes
   anatómicas. El repositorio describe un editor de marcas, cuestionarios públicos,
   retroalimentación inmediata y un historial de puntajes.
-acesso: https://anatoquiz-front.vercel.app
+acesso: https://anatoqui-landing-page.vercel.app/
 tecnologias:
 - React
 - TypeScript

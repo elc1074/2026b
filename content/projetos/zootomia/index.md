@@ -14,7 +14,7 @@ descricao_es: >-
   inicial es la osteología de perros y gatos, con exploración de estructuras óseas y actividades
   de identificación. El repositorio explica cómo ejecutar la versión web y distribuir la
   aplicación de escritorio.
-acesso: ''
+acesso: https://luizamanoelle.github.io/zootomia/
 tecnologias:
 - Next.js
 - React

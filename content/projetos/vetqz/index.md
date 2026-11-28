@@ -13,7 +13,7 @@ tema_es: Evaluación oral con IA
 descricao_es: >-
   El estudiante sube un PDF, elige un tema y puede recorrer las preguntas en cualquier orden. La
   sesión registra notas, retroalimentación, respuestas modelo y referencias al material de origen.
-acesso: https://vetqz.vercel.app/
+acesso: https://vetqz.vercel.app/landing/
 tecnologias:
 - React
 - Vite

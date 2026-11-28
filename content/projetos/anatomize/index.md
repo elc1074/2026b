@@ -14,7 +14,7 @@ descricao_es: >-
   El estudiante elige el nivel de dificultad y la cantidad de preguntas, y responde por voz o por
   escrito. La aplicación transcribe el audio, evalúa las respuestas, muestra ejemplos de respuesta
   y conserva un historial de sesiones.
-acesso: https://anatomize-ufsm.vercel.app/
+acesso: https://anatomize-ufsm.vercel.app/#landing
 tecnologias:
 - React
 - TypeScript

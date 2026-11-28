@@ -12,7 +12,7 @@ tema_es: Evaluación oral con IA
 descricao_es: >-
   AnatoTrivia surgió del desafío de preparar a estudiantes para evaluaciones teóricas de anatomía.
   Ofrece una interfaz web para realizar actividades de estudio.
-acesso: https://anatotrivia.solen.ia.br
+acesso: https://landing-psi-plum-69.vercel.app/
 tecnologias:
 - React
 - Vite
