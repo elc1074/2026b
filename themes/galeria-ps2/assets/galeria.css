@@ -233,7 +233,8 @@ body[data-theme="ivorysidebar"] .intro-inner{overflow:visible}
 /* No celular, reserva o espaço da gravura abaixo das apresentações. */
 @media(max-width:800px){
   body[data-theme="ivorysidebar"] .intro-inner{padding-bottom:0}
-  .intro-inner>.sidebar-engraving{display:block;position:relative;grid-column:1/-1;bottom:auto;margin-top:16px;margin-bottom:-28px}
+  .intro-inner>.sidebar-engraving{display:none}
+  body[data-theme="ivorysidebar"] .anatomy-background{display:none}
 }
 
 /* Moldura comum para capturas e capas ilustradas. */
