@@ -6,6 +6,7 @@ resumo_card: Osteologia prática de cães e gatos.
 resumo_card_es: Osteología práctica de perros y gatos.
 group_id: 5
 weight: 50
+capa: zootomia.jpg
 draft: false
 tema: Identificação de estruturas anatômicas
 tema_es: Identificación de estructuras anatómicas

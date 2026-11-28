@@ -6,6 +6,7 @@ resumo_card: Exploração interativa de estruturas anatômicas.
 resumo_card_es: Exploración interactiva de estructuras anatómicas.
 group_id: 8
 weight: 80
+capa: anato360.jpg
 draft: false
 tema: Identificação de estruturas anatômicas
 tema_es: Identificación de estructuras anatómicas

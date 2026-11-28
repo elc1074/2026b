@@ -6,6 +6,7 @@ resumo_card: Estudo da anatomia de animais de companhia.
 resumo_card_es: Estudio de anatomía de animales de compañía.
 group_id: 9
 weight: 90
+capa: anatotrivia.jpg
 draft: false
 tema: Avaliação oral com IA
 tema_es: Evaluación oral con IA
