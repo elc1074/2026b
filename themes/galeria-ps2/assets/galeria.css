@@ -123,25 +123,40 @@
 .atlas-filter-defs{position:absolute;overflow:hidden;pointer-events:none}
 body[data-theme="ivorysidebar"] .project .project-cover-link{opacity:1}
 .project-cover-link{display:flex;text-decoration:none;cursor:pointer;color:var(--ink);background:var(--surface)}
-.project-cover-link .cover-content{width:100%;height:100%;transition:transform .85s cubic-bezier(.16,1,.3,1)}
-.project-cover-link::before{content:"";position:absolute;inset:0;z-index:1;background:#fff;opacity:0;transition:opacity .7s ease;pointer-events:none}
-.project-cover-link .anatomy-hover{position:absolute;right:-5%;bottom:-5%;width:68%;height:108%;z-index:2;opacity:0;transform:translate(8%,8%) scale(.94);transition:opacity .7s ease,transform 1s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.project-cover-link .cover-content{width:100%;height:100%;transition:filter .35s ease}
+.project-cover-link::before{content:"";position:absolute;inset:0;z-index:1;background:#fff;opacity:0;transition:opacity .35s ease;pointer-events:none}
+.project-cover-link .anatomy-hover{position:absolute;right:-5%;bottom:-5%;width:68%;height:108%;z-index:2;opacity:0;transition:opacity .35s ease;pointer-events:none}
 .anatomy-hover svg{display:block;width:100%;height:100%;overflow:hidden;mask-image:linear-gradient(to right,transparent,#000 8%,#000 82%,transparent),linear-gradient(to bottom,#000 65%,transparent);mask-composite:intersect}
 .cover-link-arrow{position:absolute;z-index:2;top:10px;right:10px;display:grid;place-items:center;width:25px;height:25px;border:1px solid #53674940;border-radius:50%;background:var(--surface);color:var(--accent);font-size:15px;transition:transform .7s cubic-bezier(.16,1,.3,1),background .4s ease,color .4s ease;pointer-events:none}
-.project-cover-link:is(:hover,:focus-visible) .anatomy-hover{opacity:.55;transform:translate(0,0) scale(1)}
-.project-cover-link:is(:hover,:focus-visible)::before{opacity:.75}
-.project-cover-link:is(:hover,:focus-visible) .cover-content{transform:scale(1.015)}
-.project-cover-link:is(:hover,:focus-visible) .cover-link-arrow{transform:translate(2px,-2px);background:var(--accent);color:var(--surface)}
 .project-cover-link:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
-@media(prefers-reduced-motion:reduce){.project-cover-link .cover-content,.project-cover-link .anatomy-hover,.cover-link-arrow{transition:none}.project-cover-link:is(:hover,:focus-visible) .cover-content,.project-cover-link:is(:hover,:focus-visible) .anatomy-hover{transform:none}}
-@media(hover:none){.project-cover-link:hover:not(:focus-visible) .anatomy-hover{opacity:0}.project-cover-link:hover:not(:focus-visible) .cover-content{transform:none}}
-@media(hover:none){.project-cover-link:hover:not(:focus-visible)::before{opacity:0}}
-.project-cover-link.is-touching .anatomy-hover{opacity:.55;transform:translate(0,0) scale(1);transition-duration:.12s}
-.project-cover-link.is-touching::before{opacity:.75;transition-duration:.12s}
-.project-cover-link.is-touching .cover-content{transform:scale(1.015);transition-duration:.12s}
-.project-cover-link.is-touching .cover-link-arrow{transform:translate(2px,-2px);background:var(--accent);color:var(--surface);transition-duration:.12s}
-@media(prefers-reduced-motion:reduce){.project-cover-link.is-touching .cover-content,.project-cover-link.is-touching .anatomy-hover{transform:none;transition:none}.project-cover-link.is-touching::before,.project-cover-link.is-touching .cover-link-arrow{transition:none}}
-@media(prefers-reduced-motion:reduce){.project-cover-link::before{transition:none}}
+.project-cover-link:is(:hover,:focus-visible) .cover-link-arrow{transform:translate(2px,-2px);background:var(--accent);color:var(--surface)}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-cover-link:not(:is(:hover, :focus-visible, .is-touching)) .cover-content {
+    filter: saturate(.55);
+  }
+
+  .project-cover-link:not(:is(:hover, :focus-visible, .is-touching))::before {
+    opacity: .75;
+  }
+
+  .project-cover-link:not(:is(:hover, :focus-visible, .is-touching)) .anatomy-hover {
+    opacity: .55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-cover-link .cover-content,
+  .project-cover-link::before,
+  .project-cover-link .anatomy-hover,
+  .project-cover-link .cover-link-arrow {
+    transition: none;
+  }
+
+  .project-cover-link:is(:hover, :focus-visible) .cover-link-arrow {
+    transform: none;
+  }
+}
 
 .cover-link-arrow svg{display:block;width:13px;height:13px;flex:none}
 
