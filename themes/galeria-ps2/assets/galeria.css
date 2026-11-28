@@ -32,16 +32,12 @@
 
 .about-content {
   padding: clamp(18px, 4vw, 48px);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  font-size: 16px;
+  max-width: 70ch;
+  margin-inline: auto;
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+  color: var(--ink);
   line-height: 1.75;
   overflow-wrap: anywhere;
-}
-
-.about-content > * {
-  max-width: 70ch;
 }
 
 .about-content > * + * {
@@ -52,7 +48,8 @@
   font: 400 clamp(22px, 2vw, 28px)/1.2 var(--heading);
 }
 
-.about-content h2:not(:first-child) {
+.about-content h1 + h2,
+.about-content p + h2 {
   margin-top: 1.4em;
   padding-top: 1em;
   border-top: 1px solid var(--line);
@@ -65,6 +62,26 @@
 .about-content img {
   max-width: 100%;
   height: auto;
+}
+
+.about-content #about-title {
+  font-size: clamp(28px, 4vw, 42px);
+}
+
+.about-content .about-map {
+  display: block;
+  width: min(100%, 427px);
+  margin-inline: auto;
+  border: 1px solid var(--line);
+}
+
+.about-language + .about-language {
+  padding-top: 1.25em;
+  border-top: 1px solid var(--line);
+}
+
+.about-language > * + * {
+  margin-top: .85em;
 }
 
 .about-content hr {

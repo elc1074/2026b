@@ -4,8 +4,22 @@
 <body class="archive-palette single-plate" data-theme="ivorysidebar">
   <div class="exhibition">
     {{ partial "gallery-sidebar.html" . }}
-    <main class="gallery" aria-label="{{ .Title }}">
-      <article class="about-content">{{ .Content }}</article>
+    <main class="gallery" aria-labelledby="about-title">
+      <article class="about-content">
+        <h1 id="about-title">{{ partial "bilingual-label.html" (dict "pt" .Title "es" .Params.title_es) }}</h1>
+        {{ with .Params.mapa }}
+          {{ with $.Resources.GetMatch . }}
+            <img class="about-map" src="{{ .RelPermalink }}" alt="Mapa de Santa Maria (Brasil) e Santiago (Chile)" width="{{ .Width }}" height="{{ .Height }}">
+          {{ end }}
+        {{ end }}
+        {{ range .Params.idiomas }}
+          <section class="about-language" lang="{{ .lang }}">
+            <h2><span aria-hidden="true">{{ .bandeira }}</span> {{ .titulo }}</h2>
+            {{ $.RenderString (dict "display" "block") .texto }}
+          </section>
+        {{ end }}
+        {{ .Content }}
+      </article>
     </main>
   </div>
 </body>
