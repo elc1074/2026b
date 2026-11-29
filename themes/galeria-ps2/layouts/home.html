@@ -3,6 +3,7 @@
 <head>{{ partial "project-head.html" . }}</head>
 <body class="archive-palette single-plate" data-theme="ivorysidebar">
 {{ partial "dog-filter.html" . }}
+{{ $galleryLinkTarget := site.Params.gallerylinktarget | default "archive" }}
 {{ $projects := (where site.RegularPages "Section" "projetos").ByWeight }}
 <main class="exhibition" id="exhibition">
   {{ partial "gallery-sidebar.html" . }}
@@ -12,8 +13,15 @@
     <div class="project-grid" id="project-grid">
     {{ range $index, $project := $projects }}
       {{ $cover := partial "project-resource.html" (dict "page" . "file" .Params.capa) }}
-      <article class="project"><a class="cover project-cover-link{{ if $cover }} project-cover-real{{ end }}" href="{{ .RelPermalink }}" target="_blank" rel="noopener noreferrer" aria-label="Abrir página de {{ .Title }} (abre em outra aba)"><div class="cover-content">{{ if $cover }}<img src="{{ $cover }}" alt="" {{ if eq $index 0 }}loading="eager" fetchpriority="high"{{ else }}loading="lazy"{{ end }}>{{ else }}{{ partial "project-cover.html" . }}{{ end }}</div><span class="anatomy-hover" aria-hidden="true">{{ partial "dog-detail.html" . }}</span><span class="cover-link-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" focusable="false"><path d="M4 12 12 4M4.5 4H12v7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-        <div class="project-body">{{ with .Params.group_id }}<div class="project-meta">Grupo {{ . }}</div>{{ end }}<h3>{{ .Title }}</h3>{{ with (.Params.resumo_card | default .Params.resumo) }}<p class="project-description">{{ partial "bilingual-label.html" (dict "pt" . "es" ($project.Params.resumo_card_es | default $project.Params.resumo_es)) }}</p>{{ end }}</div>
+      {{ $linkTarget := .Params.gallery_link_target | default $galleryLinkTarget }}
+      {{ $liveURL := strings.TrimSpace (.Params.acesso | default "") }}
+      {{ $openLive := and (eq $linkTarget "live") (or (hasPrefix $liveURL "https://") (hasPrefix $liveURL "http://")) }}
+      {{ $coverURL := .RelPermalink }}
+      {{ if $openLive }}
+        {{ $coverURL = $liveURL }}
+      {{ end }}
+      <article class="project"><a class="cover project-cover-link{{ if $cover }} project-cover-real{{ end }}" href="{{ $coverURL }}" target="_blank" rel="noopener noreferrer" aria-label="{{ if $openLive }}Abrir site de {{ .Title }}{{ else }}Abrir ficha de {{ .Title }}{{ end }} (abre em outra aba)"><div class="cover-content">{{ if $cover }}<img src="{{ $cover }}" alt="" {{ if eq $index 0 }}loading="eager" fetchpriority="high"{{ else }}loading="lazy"{{ end }}>{{ else }}{{ partial "project-cover.html" . }}{{ end }}</div><span class="anatomy-hover" aria-hidden="true">{{ partial "dog-detail.html" . }}</span><span class="cover-link-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" focusable="false"><path d="M4 12 12 4M4.5 4H12v7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <div class="project-body">{{ with .Params.group_id }}<div class="project-meta">Grupo {{ . }}</div>{{ end }}<h3>{{ .Title }}</h3>{{ if $openLive }}<a href="{{ .RelPermalink }}" aria-label="Ficha do projeto / Ficha del proyecto: {{ .Title }}">{{ partial "bilingual-label.html" (dict "pt" "Ficha do projeto" "es" "Ficha del proyecto") }}</a>{{ end }}{{ with (.Params.resumo_card | default .Params.resumo) }}<p class="project-description">{{ partial "bilingual-label.html" (dict "pt" . "es" ($project.Params.resumo_card_es | default $project.Params.resumo_es)) }}</p>{{ end }}</div>
       </article>
     {{ end }}
     </div>
@@ -22,16 +30,13 @@
       const grid = document.getElementById('project-grid');
       if (!grid || grid.children.length < 2) return;
 
-      const cards = new Map(
-        Array.from(grid.children, card => [card.querySelector('a').href, card])
-      );
-      const order = [...cards.keys()];
-      for (let i = order.length - 1; i > 0; i--) {
+      const cards = Array.from(grid.children);
+      for (let i = cards.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [order[i], order[j]] = [order[j], order[i]];
+        [cards[i], cards[j]] = [cards[j], cards[i]];
       }
 
-      grid.append(...order.map(id => cards.get(id)));
+      grid.append(...cards);
     })();
     </script>    
     {{ partial "references.html" . }}

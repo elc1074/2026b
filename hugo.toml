@@ -8,3 +8,4 @@ disableKinds = ['taxonomy', 'term', 'RSS', 'section']
 
 [params]
   author = 'Renan Bordignon Poy'
+  galleryLinkTarget = 'live'
