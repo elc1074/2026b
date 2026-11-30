@@ -10,6 +10,15 @@
   <section class="gallery" aria-labelledby="gallery-title">
     <div class="anatomy-background" aria-hidden="true"><div class="anatomy-cycle" style="--cycle:0"><i class="plate-dog"></i><i class="plate-leonardo"></i><i class="plate-cat"></i><i class="plate-sheep"></i><i class="plate-cow"></i><i class="plate-horse"></i></div></div>
     <h2 id="gallery-title" class="gallery-visually-hidden">{{ partial "bilingual-label.html" (dict "pt" "Projetos" "es" "Proyectos") }}</h2>
+    <div class="project-filters" id="project-filters" role="group" aria-label="Filtrar por tema" hidden>
+      <button type="button" data-filter="all" aria-controls="project-grid" aria-pressed="true">Todos</button>
+      <button type="button" data-filter="1" aria-controls="project-grid" aria-pressed="false">Tema 1</button>
+      <button type="button" data-filter="2" aria-controls="project-grid" aria-pressed="false">Tema 2</button>
+    </div>
+    <div id="project-theme-descriptions" aria-live="polite">
+      <p data-theme-description="1" hidden>{{ partial "bilingual-label.html" (dict "pt" "Avaliação oral com IA" "es" "Evaluación oral con IA") }}</p>
+      <p data-theme-description="2" hidden>{{ partial "bilingual-label.html" (dict "pt" "Identificação de estruturas anatômicas" "es" "Identificación de estructuras anatómicas") }}</p>
+    </div>
     <div class="project-grid" id="project-grid">
     {{ range $index, $project := $projects }}
       {{ $cover := partial "project-resource.html" (dict "page" . "file" .Params.capa) }}
@@ -20,8 +29,9 @@
       {{ if $openLive }}
         {{ $coverURL = $liveURL }}
       {{ end }}
-      <article class="project"><a class="cover project-cover-link{{ if $cover }} project-cover-real{{ end }}" href="{{ $coverURL }}" target="_blank" rel="noopener noreferrer" aria-label="{{ if $openLive }}Abrir site de {{ .Title }}{{ else }}Abrir ficha de {{ .Title }}{{ end }} (abre em outra aba)"><div class="cover-content">{{ if $cover }}<img src="{{ $cover }}" alt="" {{ if eq $index 0 }}loading="eager" fetchpriority="high"{{ else }}loading="lazy"{{ end }}>{{ else }}{{ partial "project-cover.html" . }}{{ end }}</div><span class="anatomy-hover" aria-hidden="true">{{ partial "dog-detail.html" . }}</span><span class="cover-link-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" focusable="false"><path d="M4 12 12 4M4.5 4H12v7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-        <div class="project-body">{{ with .Params.group_id }}<div class="project-meta">Grupo {{ . }}</div>{{ end }}<h3>{{ .Title }}</h3>{{ if $openLive }}<a href="{{ .RelPermalink }}" aria-label="Ficha do projeto / Ficha del proyecto: {{ .Title }}">{{ partial "bilingual-label.html" (dict "pt" "Ficha do projeto" "es" "Ficha del proyecto") }}</a>{{ end }}{{ with (.Params.resumo_card | default .Params.resumo) }}<p class="project-description">{{ partial "bilingual-label.html" (dict "pt" . "es" ($project.Params.resumo_card_es | default $project.Params.resumo_es)) }}</p>{{ end }}</div>
+      {{ $theme := index (dict "Avaliação oral com IA" "1" "Identificação de estruturas anatômicas" "2") (.Params.tema | default "") }}
+      <article class="project" data-project-theme="{{ $theme }}"><a class="cover project-cover-link{{ if $cover }} project-cover-real{{ end }}" href="{{ $coverURL }}" target="_blank" rel="noopener noreferrer" aria-label="{{ if $openLive }}Abrir site de {{ .Title }}{{ else }}Abrir ficha de {{ .Title }}{{ end }} (abre em outra aba)"><div class="cover-content">{{ if $cover }}<img src="{{ $cover }}" alt="" {{ if eq $index 0 }}loading="eager" fetchpriority="high"{{ else }}loading="lazy"{{ end }}>{{ else }}{{ partial "project-cover.html" . }}{{ end }}</div><span class="anatomy-hover" aria-hidden="true">{{ partial "dog-detail.html" . }}</span><span class="cover-link-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" focusable="false"><path d="M4 12 12 4M4.5 4H12v7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <div class="project-body">{{ with .Params.group_id }}<div class="project-meta">Grupo {{ . }}</div>{{ end }}<h3>{{ .Title }}</h3>{{ if $openLive }}<a href="{{ .RelPermalink }}" aria-label="Ficha do projeto / Ficha del proyecto: {{ .Title }}">{{ partial "bilingual-label.html" (dict "pt" "Ficha do projeto" "es" "Ficha del proyecto") }}</a>{{ end }}</div>
       </article>
     {{ end }}
     </div>

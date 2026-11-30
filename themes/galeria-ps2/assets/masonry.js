@@ -15,16 +15,17 @@
 
     grid.style.setProperty('--masonry-width', width + 'px');
     grid.classList.add('masonry-ready');
-    const heights = cards.map(card => card.getBoundingClientRect().height);
+    const visibleCards = cards.filter(card => !card.hidden);
+    const heights = visibleCards.map(card => card.getBoundingClientRect().height);
     const bottoms = Array(columns).fill(0);
-    cards.forEach((card, index) => {
+    visibleCards.forEach((card, index) => {
       // The first minimum wins, keeping ties aligned to the left.
       const column = bottoms.indexOf(Math.min(...bottoms));
       card.style.setProperty('--masonry-left', column * (width + gap) + 'px');
       card.style.setProperty('--masonry-top', bottoms[column] + 'px');
       bottoms[column] += heights[index] + gap;
     });
-    const height = Math.max(...bottoms) - gap + 'px';
+    const height = Math.max(0, Math.max(...bottoms) - gap) + 'px';
     if (grid.style.height !== height) grid.style.height = height;
   }
 
@@ -32,6 +33,28 @@
     if (pending) return;
     pending = true;
     requestAnimationFrame(arrange);
+  }
+
+  const filters = document.getElementById('project-filters');
+  if (filters) {
+    const buttons = filters.querySelectorAll('button[data-filter]');
+    const descriptions = document.querySelectorAll('#project-theme-descriptions [data-theme-description]');
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        const theme = button.dataset.filter;
+        descriptions.forEach(description => {
+          description.hidden = description.dataset.themeDescription !== theme;
+        });
+        cards.forEach(card => {
+          card.hidden = theme !== 'all' && card.dataset.projectTheme !== theme;
+        });
+        buttons.forEach(option => {
+          option.setAttribute('aria-pressed', String(option === button));
+        });
+        schedule();
+      });
+    });
+    filters.hidden = false;
   }
 
   arrange();
