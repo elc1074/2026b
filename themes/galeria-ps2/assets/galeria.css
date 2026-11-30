@@ -315,3 +315,32 @@ body[data-theme="ivorysidebar"] .project-grid.masonry-ready>.project{position:ab
 .project-grid > .project[hidden] {
   display: none !important;
 }
+
+#project-theme-descriptions [data-theme-description]:not([hidden]) {
+  position: relative;
+  margin-block-end: 1.5rem;
+  padding-inline-start: .85rem;
+  border-inline-start: 2px solid var(--accent);
+  color: var(--accent);
+  font: 400 clamp(1.125rem, 1rem + .5vw, 1.5rem)/1.3 var(--heading);
+}
+
+#project-theme-descriptions .bilingual-block {
+  gap: .4rem;
+}
+
+#project-theme-descriptions .bilingual-text > span {
+  font-size: .85em;
+}
+
+@media (max-width: 800px) {
+  body[data-theme="ivorysidebar"] .intro-main > .intro-description {
+    color: var(--ink);
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .intro-nav a {
+    font-size: 1rem;
+  }
+}

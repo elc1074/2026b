@@ -16,8 +16,8 @@
       <button type="button" data-filter="2" aria-controls="project-grid" aria-pressed="false">Tema 2</button>
     </div>
     <div id="project-theme-descriptions" aria-live="polite">
-      <p data-theme-description="1" hidden>{{ partial "bilingual-label.html" (dict "pt" "Avaliação oral com IA" "es" "Evaluación oral con IA") }}</p>
-      <p data-theme-description="2" hidden>{{ partial "bilingual-label.html" (dict "pt" "Identificação de estruturas anatômicas" "es" "Identificación de estructuras anatómicas") }}</p>
+      <div data-theme-description="1" hidden>{{ partial "bilingual-block.html" (dict "pt" "Avaliação oral com IA" "es" "Evaluación oral con IA") }}</div>
+      <div data-theme-description="2" hidden>{{ partial "bilingual-block.html" (dict "pt" "Identificação de estruturas anatômicas" "es" "Identificación de estructuras anatómicas") }}</div>
     </div>
     <div class="project-grid" id="project-grid">
     {{ range $index, $project := $projects }}
