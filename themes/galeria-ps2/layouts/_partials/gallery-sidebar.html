@@ -28,6 +28,9 @@
       {{ with site.GetPage "/sobre" }}
       <a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $.RelPermalink }} aria-current="page"{{ end }}>{{ partial "bilingual-label.html" (dict "pt" "Sobre" "es" "Acerca de") }}</a>
       {{ end }}
+      {{ if .IsHome }}
+      <div class="intro-nav-qr"><a href="{{ "images/gallery-qr.svg" | relURL }}" id="gallery-qr-open">QR code</a></div>
+      {{ end }}
     </nav>
     {{ with $home.Params.instituicao }}
     <footer class="intro-footer"><div class="intro-rule"></div><p>{{ . }}</p></footer>

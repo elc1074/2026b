@@ -17,6 +17,14 @@
   margin-block: 22px 12px;
 }
 
+.intro-nav-qr {
+  flex-basis: 100%;
+}
+
+.intro-nav-qr a {
+  display: inline-block;
+}
+
 .intro-nav a {
   padding-block: 6px;
   color: var(--accent);
@@ -343,4 +351,54 @@ body[data-theme="ivorysidebar"] .project-grid.masonry-ready>.project{position:ab
   .intro-nav a {
     font-size: 1rem;
   }
+}
+
+.gallery-qr-dialog button {
+  padding: .45rem .8rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.gallery-qr-dialog {
+  box-sizing: border-box;
+  width: min(94vw, 76rem);
+  max-height: 96dvh;
+  margin: auto;
+  padding: clamp(.75rem, 2vw, 1.5rem);
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: center;
+}
+
+.gallery-qr-dialog::backdrop {
+  background: rgb(0 0 0 / 80%);
+}
+
+.gallery-qr-dialog form {
+  text-align: end;
+}
+
+.gallery-qr-dialog h2 {
+  margin: .25rem 0 .65rem;
+  font: 400 clamp(1.25rem, 3vw, 2rem)/1.2 var(--heading);
+}
+
+.gallery-qr-dialog img {
+  display: block;
+  width: min(100%, 70dvh);
+  height: auto;
+  margin: 0 auto .65rem;
+}
+
+.gallery-qr-dialog a {
+  color: var(--accent);
+  font-size: clamp(1rem, 2.5vw, 1.75rem);
+  overflow-wrap: anywhere;
 }

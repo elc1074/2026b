@@ -52,6 +52,27 @@
     {{ partial "references.html" . }}
   </section>
 </main>
+<dialog class="gallery-qr-dialog" id="gallery-qr" aria-labelledby="gallery-qr-title">
+  <form method="dialog">
+    <button type="submit" autofocus>Fechar / Cerrar</button>
+  </form>
+  <h2 id="gallery-qr-title">Galeria / Galería</h2>
+  <img src="{{ "images/gallery-qr.svg" | relURL }}" alt="Código QR: https://elc1074.github.io/2026b/">
+  <a href="https://elc1074.github.io/2026b/">elc1074.github.io/2026b/</a>
+</dialog>
+<script>
+  const galleryQR = document.getElementById('gallery-qr');
+  const galleryQROpen = document.getElementById('gallery-qr-open');
+  if (typeof galleryQR.showModal === 'function') {
+    galleryQROpen.setAttribute('aria-haspopup', 'dialog');
+    galleryQROpen.setAttribute('aria-controls', 'gallery-qr');
+    galleryQROpen.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      galleryQR.showModal();
+    });
+  }
+</script>
 {{ $background := resources.Get "background.js" | minify | fingerprint }}
 <script src="{{ $background.RelPermalink }}" defer></script>
 {{ $masonry := resources.Get "masonry.js" | minify | fingerprint }}
